@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Captain Rogers &mdash; Asteroid Belt of Sirius</title>
+  <link rel="icon" href="assets/images/logo-icon.png" type="image/png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .game-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .game-frame-wrap {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 480 / 320;
+      background: #000;
+      border: 4px solid var(--clr-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(123,47,255,0.3);
+      position: relative;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .game-header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all var(--transition);
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-5px);
+    }
+    
+    /* Game Info Sections */
+    .game-details {
+      margin-top: 60px;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+    }
+    .detail-card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: 20px;
+      padding: 30px;
+    }
+    .detail-card h2 { font-size: 22px; margin-bottom: 20px; color: var(--clr-yellow); }
+    .how-to-list { list-style: none; padding: 0; }
+    .how-to-item { display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start; }
+    .how-to-icon { font-size: 20px; flex-shrink: 0; }
+    .how-to-text strong { display: block; color: #fff; margin-bottom: 4px; }
+    .how-to-text p { font-size: 14px; color: var(--clr-muted); line-height: 1.5; }
+
+    .specs-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .specs-table td { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    .specs-label { color: var(--clr-muted); font-weight: 600; }
+    .specs-value { color: #fff; text-align: right; }
+
+    @media (max-width: 900px) {
+      .game-details { grid-template-columns: 1fr; }
+      .game-frame-wrap { aspect-ratio: 3 / 2; }
+    }
+    @media (max-width: 500px) {
+      .game-frame-wrap { aspect-ratio: 2 / 3; }
+      .game-container { padding: 80px 10px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="star-canvas"></canvas>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo-icon.png" alt="Logo" />
+      <span class="nav-logo-text">Captain <span>Rogers</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game.html">Play Game</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="index.html" class="btn-outline">Back to Home</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="game.html">Play Game</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="index.html" class="btn-primary">Back to Home</a>
+  </div>
+</nav>
+
+<div class="game-container">
+  <div class="game-header">
+    <a href="index.html" class="back-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Back to Homepage
+    </a>
+    <div class="section-label" style="margin-bottom: 0;">Live Mission</div>
+  </div>
+
+  <div class="game-frame-wrap">
+    <iframe src="game/index.html" title="Captain Rogers Game"></iframe>
+  </div>
+
+  <div class="game-details">
+    <div class="detail-card">
+      <h2>How to Play & Mission Objectives</h2>
+      <div class="how-to-list">
+        <div class="how-to-item">
+          <span class="how-to-icon">&#x1F579;&#xFE0F;</span>
+          <div class="how-to-text">
+            <strong>Master the Flight</strong>
+            <p>Tap or click and hold to activate your ship's thrusters and fly upwards. Release to let gravity pull you down. Precision is key to navigating tight gaps.</p>
+          </div>
+        </div>
+        <div class="how-to-item">
+          <span class="how-to-icon">&#x1F6E1;&#xFE0F;</span>
+          <div class="how-to-text">
+            <strong>Shield Management</strong>
+            <p>Colliding with asteroids or mines will damage your shields. Collect blue shield icons to repair your ship and stay in the mission longer.</p>
+          </div>
+        </div>
+        <div class="how-to-item">
+          <span class="how-to-icon">&#x2B50;</span>
+          <div class="how-to-text">
+            <strong>Score Points</strong>
+            <p>Collect golden stars to increase your score. Your ultimate goal is to reach 20,000 points to successfully clear the Sirius asteroid belt.</p>
+          </div>
+        </div>
+        <div class="how-to-item">
+          <span class="how-to-icon">&#x1F4A3;</span>
+          <div class="how-to-text">
+            <strong>Tactical Bombs</strong>
+            <p>The red bomb power-up is rare but powerful. Collecting it will clear all hazards currently visible on your screen. Use it wisely!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <h2>System Requirements</h2>
+      <table class="specs-table">
+        <tr>
+          <td class="specs-label">Platform</td>
+          <td class="specs-value">Web Browser (HTML5)</td>
+        </tr>
+        <tr>
+          <td class="specs-label">Compatibility</td>
+          <td class="specs-value">Chrome, Safari, Firefox, Edge</td>
+        </tr>
+        <tr>
+          <td class="specs-label">Mobile Support</td>
+          <td class="specs-value">iOS & Android (Touch Ready)</td>
+        </tr>
+        <tr>
+          <td class="specs-label">Performance</td>
+          <td class="specs-value">Optimized for 60 FPS</td>
+        </tr>
+        <tr>
+          <td class="specs-label">Installation</td>
+          <td class="specs-value">None (Play Instantly)</td>
+        </tr>
+        <tr>
+          <td class="specs-label">Data Usage</td>
+          <td class="specs-value">Minimal (Local Storage Only)</td>
+        </tr>
+      </table>
+      <p style="font-size: 12px; color: var(--clr-muted); margin-top: 20px; text-align: center;">
+        Captain Rogers is an independent game built with the ImpactJS engine.
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/images/logo-icon.png" alt="Logo" />
+          <span class="nav-logo-text">Captain <span>Rogers</span></span>
+        </a>
+        <p class="footer-brand-desc"><strong>Survive the Stars, Become a Legend.</strong><br>The ultimate browser-based space survival challenge. Join Captain Rogers in his mission through the stars.</p>
+        <address class="footer-address">
+          <strong>Headquarters</strong>
+          24/1267, Kher Nagar,<br>
+          Bandra (East), Mumbai, 400051<br>
+          <a href="mailto:support@captainrogersfly.com" style="color: var(--clr-teal);">support@captainrogersfly.com</a>
+        </address>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <ul class="footer-links">
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="flex: 1;">
+        <p class="footer-copy" style="margin-bottom: 12px;">&copy; 2026 Captain Rogers. All rights reserved.</p>
+        <p style="font-size: 12px; color: var(--clr-muted); line-height: 1.6;"><strong>Brand Independence:</strong> Captain Rogers is an independent gaming brand. We are not affiliated, associated, endorsed by, or connected with any other company, agency, or trademark holder. All trademarks are property of their respective owners.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

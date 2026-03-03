@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us &mdash; Captain Rogers</title>
+  <link rel="icon" href="assets/images/logo-icon.png" type="image/png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .page-header {
+      padding: 160px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(123,47,255,0.05), transparent);
+    }
+    .content-section { padding: 80px 0; }
+    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .content-text h2 { font-size: 32px; margin-bottom: 24px; color: var(--clr-yellow); }
+    .content-text p { font-size: 16px; color: var(--clr-muted); margin-bottom: 20px; line-height: 1.8; }
+    .content-img { border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); width: 100%; }
+    
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+    .value-card { background: var(--clr-card); padding: 32px; border-radius: 16px; border: 1px solid var(--clr-border); text-align: center; }
+    .value-icon { font-size: 40px; margin-bottom: 20px; display: block; }
+    .value-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; color: var(--clr-white); }
+    .value-desc { font-size: 14px; color: var(--clr-muted); line-height: 1.6; }
+
+    .mission-box {
+      background: rgba(123,47,255,0.05);
+      border: 1px solid var(--clr-border);
+      padding: 60px;
+      border-radius: 24px;
+      text-align: center;
+      margin-top: 80px;
+    }
+    .mission-box h2 { font-size: 36px; margin-bottom: 24px; color: var(--clr-yellow); }
+    .mission-box p { font-size: 18px; color: var(--clr-muted); max-width: 800px; margin: 0 auto; line-height: 1.8; }
+
+    @media (max-width: 768px) {
+      .content-grid { grid-template-columns: 1fr; gap: 40px; }
+      .content-visual { order: -1; }
+      .values-grid { grid-template-columns: 1fr; }
+      .mission-box { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="star-canvas"></canvas>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo-icon.png" alt="Logo" />
+      <span class="nav-logo-text">Captain <span>Rogers</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game.html">Play Game</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="game.html" class="btn-primary">&#9658;&nbsp; Play Now</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="game.html">Play Game</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="game.html" class="btn-primary">Play Now</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <div class="section-label">Our Story</div>
+    <h1 class="section-title">The Legend of <span>Captain Rogers</span></h1>
+    <p class="section-sub" style="margin: 0 auto;">Discover the team and the mission behind the most addictive space survival game in the galaxy.</p>
+  </div>
+</header>
+
+<section class="content-section">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-text">
+        <h2>Who is Captain Rogers?</h2>
+        <p>Captain Rogers is built as a symbol of focus, resilience, and quick decision-making under pressure. The character is inspired by classic arcade flight games, but designed for modern browser players who expect fast loading, responsive controls, and smooth play across devices.</p>
+        <p>The core idea behind the game is simple: one pilot, one ship, and a hostile asteroid field that rewards skill over luck. Every run is meant to feel fair, with predictable control behavior, readable hazards, and a scoring system that encourages improvement through practice.</p>
+        <p>Our mission at Captain Rogers is to make high-quality web games available to everyone without installation barriers, expensive hardware, or account lock-ins. If your browser runs, you should be able to play in seconds.</p>
+        <p>We are a compact team of developers, designers, and QA testers focused on arcade gameplay quality. We iterate quickly on control tuning, collision feedback, performance optimization, and accessibility so the game remains fun for both new and experienced players.</p>
+        <p>We also treat trust as part of product quality. That means clear policies, transparent updates, and a player-first approach in how features are built and maintained.</p>
+      </div>
+      <div class="content-visual">
+        <img src="assets/images/hero-ship.png" alt="Captain Rogers" class="content-img" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" style="background: rgba(123,47,255,0.02);">
+  <div class="container">
+    <div class="content-grid">
+      <div class="content-visual">
+        <img src="assets/images/gameplay-scene.png" alt="Our Vision" class="content-img" />
+      </div>
+      <div class="content-text">
+        <h2>Our Vision for the Stars</h2>
+        <p>We are committed to pushing practical HTML5 game quality further with every release. Captain Rogers: Asteroid Belt of Sirius is the foundation of a longer roadmap focused on polished mechanics, reliable performance, and content that stays rewarding over time.</p>
+        <p>Our design direction is built on short-session intensity: fast rounds, clear feedback loops, and meaningful score progression. The game should be easy to start, but hard to master, so players can enjoy quick breaks or longer score-chasing sessions.</p>
+        <p>We continuously improve tuning and stability using gameplay feedback, browser compatibility checks, and performance profiling. That includes balancing hazard behavior, reducing visual noise, improving mobile responsiveness, and keeping controls consistent across different screen sizes.</p>
+        <p>Community input directly shapes what we build next. We review common suggestions, bug reports, and quality concerns, then prioritize updates that improve fairness, clarity, and long-term replay value.</p>
+        <p>Transparency and trust remain non-negotiable. We aim to communicate clearly about what the game does, what data is used, and how player experience decisions are made.</p>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">&#x1F6E1;&#xFE0F;</span>
+        <h3 class="value-title">Privacy First</h3>
+        <p class="value-desc">We keep data collection minimal and clearly explained. Core gameplay works without account creation, and local score data stays on your own browser unless you choose to contact us.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">&#x1F680;</span>
+        <h3 class="value-title">Pure Performance</h3>
+        <p class="value-desc">Our optimization process targets stable framerate, low input delay, and smooth gameplay on common desktop and mobile browsers. Fast loading and responsive controls are treated as core features.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">&#x1F48E;</span>
+        <h3 class="value-title">Completely Free</h3>
+        <p class="value-desc">The game experience is available without mandatory purchases or subscription barriers. We focus on gameplay quality first so players can return for challenge and fun, not paywalls.</p>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <h2>Our Mission Statement</h2>
+      <p>To deliver high-quality browser entertainment that is accessible, transparent, and respectful of player privacy. We build Captain Rogers with a long-term mindset: fair gameplay systems, stable performance, clear communication, and continuous iteration based on real player feedback.</p>
+      <p>Our goal is to create a trusted arcade experience where each session feels responsive, rewarding, and worth replaying&mdash;one asteroid run at a time.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/images/logo-icon.png" alt="Logo" />
+          <span class="nav-logo-text">Captain <span>Rogers</span></span>
+        </a>
+        <p class="footer-brand-desc"><strong>Survive the Stars, Become a Legend.</strong><br>The ultimate browser-based space survival challenge. Join Captain Rogers in his mission through the stars.</p>
+        <address class="footer-address">
+          <strong>Headquarters</strong>
+          24/1267, Kher Nagar,<br>
+          Bandra (East), Mumbai, 400051<br>
+          <a href="mailto:support@captainrogersfly.com" style="color: var(--clr-teal);">support@captainrogersfly.com</a>
+        </address>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <ul class="footer-links">
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="flex: 1;">
+        <p class="footer-copy" style="margin-bottom: 12px;">&copy; 2026 Captain Rogers. All rights reserved.</p>
+        <p style="font-size: 12px; color: var(--clr-muted); line-height: 1.6;"><strong>Brand Independence:</strong> Captain Rogers is an independent gaming brand. We are not affiliated, associated, endorsed by, or connected with any other company, agency, or trademark holder. All trademarks are property of their respective owners.</p>
+      </div>
+      <div class="footer-legal">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
